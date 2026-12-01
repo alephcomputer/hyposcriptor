@@ -1,10 +1,10 @@
 package me.altephcomputer.hypogean.dialogue.action;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.*;
 
 public class NodeExecute implements Actionable {
-    final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
+    final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
     @Override
     public String baseCommand() {
         return "NODEEXECUTE";

@@ -1,6 +1,6 @@
 package me.altephcomputer.hypogean.dialogue.action;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.TalkingContext;
 import me.altephcomputer.hypogean.dialogue.TriggerContext;
 import me.altephcomputer.hypogean.dialogue.quest.Quest;
@@ -12,7 +12,7 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 public class QStageComplete implements Actionable {
-    final QuestManager questManager = Prison.getInstance().getQuestManager();
+    final QuestManager questManager = Hyposcriptor.getInstance().getQuestManager();
     @Override
     public String baseCommand() {
         return "QSTAGECOMPLETE";
@@ -38,7 +38,7 @@ public class QStageComplete implements Actionable {
                         null,
                         null)
         );
-        Bukkit.getScheduler().runTaskLater(Prison.getInstance(), () -> {
+        Bukkit.getScheduler().runTaskLater(Hyposcriptor.getInstance(), () -> {
             if (quest.getStages().get(Integer.parseInt(args[1])).getInstruction() != null) {
                 DisplayUtils.playSound(player.getWorld(), player.getLocation(), Sound.BLOCK_LEVER_CLICK, 1f, 1f);
                 DisplayUtils.sendColorMessage(player, "&e&l" + quest.getDisplayName() + "&f: " + quest.getStages().get(Integer.parseInt(args[1])).getInstruction());

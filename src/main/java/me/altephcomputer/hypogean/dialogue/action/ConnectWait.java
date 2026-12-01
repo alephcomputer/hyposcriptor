@@ -1,12 +1,12 @@
 package me.altephcomputer.hypogean.dialogue.action;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.DialogueManager;
 import me.altephcomputer.hypogean.dialogue.TalkingContext;
 import org.bukkit.Bukkit;
 
 public class ConnectWait implements Actionable {
-    final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
+    final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
     @Override
     public String baseCommand() {
         return "CONNECTWAIT";
@@ -22,7 +22,7 @@ public class ConnectWait implements Actionable {
             String[] split = waitedAction.split("::", 2);
             tick += Integer.parseInt(split[0]);
             final int delay = tick;
-            Bukkit.getScheduler().runTaskLater(Prison.getInstance(), () -> {
+            Bukkit.getScheduler().runTaskLater(Hyposcriptor.getInstance(), () -> {
                 dialogueManager.actionableUnparsedExecute(talkingContext, split[1]);
             }, delay);
         }

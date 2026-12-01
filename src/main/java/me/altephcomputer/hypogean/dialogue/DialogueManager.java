@@ -1,6 +1,6 @@
 package me.altephcomputer.hypogean.dialogue;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.action.*;
 import me.altephcomputer.hypogean.dialogue.action.Random;
 import me.altephcomputer.hypogean.dialogue.condition.*;
@@ -206,7 +206,7 @@ public class DialogueManager implements Listener {
     //   - MESSAGE::Hello, %player%!
 
     private final File dialogueFolder =
-            new File(Prison.getInstance().getDataFolder(), "dialogues");
+            new File(Hyposcriptor.getInstance().getDataFolder(), "dialogues");
 
     public void initialize() {
         if (!dialogueFolder.exists()) {
@@ -227,7 +227,7 @@ public class DialogueManager implements Listener {
     // i wont be making a Map<Map<Dialogue, DialogueNode>, Integer> here. spam me if
     // this ever go open src though
     public final Map<DialogueNode, Integer> nodeToGlobalTimer = new HashMap<>();
-    private final GlobalLoopTriggers globalLoopTriggers = Prison.getInstance().getGlobalLoopTriggers();
+    private final GlobalLoopTriggers globalLoopTriggers = Hyposcriptor.getInstance().getGlobalLoopTriggers();
     // via npc.
     public final Map<String, SequencedMap<DialogueNode, String>> npcToNode = new HashMap<>();
 

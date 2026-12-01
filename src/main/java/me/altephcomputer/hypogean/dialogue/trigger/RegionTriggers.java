@@ -7,7 +7,7 @@ import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import com.sk89q.worldguard.session.MoveType;
 import com.sk89q.worldguard.session.Session;
 import com.sk89q.worldguard.session.handler.Handler;
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.*;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -16,7 +16,7 @@ import java.util.SequencedMap;
 import java.util.Set;
 
 public class RegionTriggers extends Handler {
-    private final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
+    private final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
     public static final Factory FACTORY = new Factory();
 
     public RegionTriggers(Session session) {

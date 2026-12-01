@@ -1,6 +1,6 @@
 package me.altephcomputer.hypogean.dialogue.action;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.DialogueManager;
 import me.altephcomputer.hypogean.dialogue.TalkingContext;
 import me.altephcomputer.hypogean.variable.Variable;
@@ -9,8 +9,8 @@ import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.entity.Player;
 
 public class If implements Actionable {
-    final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
-    final VariableManager variableManager = Prison.getInstance().getVariableManager();
+    final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
+    final VariableManager variableManager = Hyposcriptor.getInstance().getVariableManager();
     @Override
     public String baseCommand() {
         return "IF";

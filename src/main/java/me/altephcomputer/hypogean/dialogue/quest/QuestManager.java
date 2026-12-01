@@ -1,6 +1,6 @@
 package me.altephcomputer.hypogean.dialogue.quest;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.*;
 import me.altephcomputer.hypogean.dialogue.trigger.TriggerType;
 import me.altephcomputer.hypogean.utils.DisplayUtils;
@@ -21,9 +21,9 @@ import java.io.File;
 import java.util.*;
 
 public class QuestManager {
-    private final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
-    private final VariableManager variableManager = Prison.getInstance().getVariableManager();
-    private final File questFolder = new File(Prison.getInstance().getDataFolder(), "quests");
+    private final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
+    private final VariableManager variableManager = Hyposcriptor.getInstance().getVariableManager();
+    private final File questFolder = new File(Hyposcriptor.getInstance().getDataFolder(), "quests");
     private final Map<String, Quest> quests = new HashMap<>();
     public void initialize() {
         if (!questFolder.exists()) questFolder.mkdirs();
@@ -113,7 +113,7 @@ public class QuestManager {
     }
 
     private NamespacedKey questKey(String questID) {
-        return new NamespacedKey(Prison.getInstance(), "quest_" + questID);
+        return new NamespacedKey(Hyposcriptor.getInstance(), "quest_" + questID);
     }
 
     private PersistentDataContainer container(Player player) {

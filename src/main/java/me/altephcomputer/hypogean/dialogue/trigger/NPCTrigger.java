@@ -1,7 +1,7 @@
 package me.altephcomputer.hypogean.dialogue.trigger;
 
 import de.oliver.fancynpcs.api.events.NpcInteractEvent;
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.Dialogue;
 import me.altephcomputer.hypogean.dialogue.DialogueManager;
 import me.altephcomputer.hypogean.dialogue.DialogueNode;
@@ -15,7 +15,8 @@ import org.bukkit.event.Listener;
 import java.util.SequencedMap;
 
 public class NPCTrigger implements Listener {
-    private final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
+    // specifically for fancynpcs
+    private final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
 
     @EventHandler
     public void onInteract(NpcInteractEvent event) {

@@ -1,6 +1,6 @@
 package me.altephcomputer.hypogean.dialogue.action;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.DialogueManager;
 import me.altephcomputer.hypogean.dialogue.ParsedActionable;
 import me.altephcomputer.hypogean.dialogue.TalkingContext;
@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class For implements SequencedActionable {
-    final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
+    final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
 
     @Override
     public String baseCommand() {
@@ -45,7 +45,7 @@ public class For implements SequencedActionable {
         for (int i = 0; i < collection.length; i++) {
             String currentItem = collection[i].trim();
             int delay = i * interval;
-            Bukkit.getScheduler().runTaskLater(Prison.getInstance(), () -> {
+            Bukkit.getScheduler().runTaskLater(Hyposcriptor.getInstance(), () -> {
                 List<ParsedActionable> processed = new ArrayList<>();
                 for (ParsedActionable action : blockActions) {
                     String newArgs = action.arguments().replace("%" + varName + "%", currentItem);
@@ -57,7 +57,7 @@ public class For implements SequencedActionable {
 
         if (!afterFor.isEmpty()) {
             int delay = Math.max(0, collection.length * interval);
-            Bukkit.getScheduler().runTaskLater(Prison.getInstance(), () -> dialogueManager.executeActions(talkingContext, afterFor), delay);
+            Bukkit.getScheduler().runTaskLater(Hyposcriptor.getInstance(), () -> dialogueManager.executeActions(talkingContext, afterFor), delay);
         }
     }
 

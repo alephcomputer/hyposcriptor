@@ -1,6 +1,6 @@
 package me.altephcomputer.hypogean.dialogue.action;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.DialogueManager;
 import me.altephcomputer.hypogean.dialogue.ParsedActionable;
 import me.altephcomputer.hypogean.dialogue.TalkingContext;
@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class Loop implements SequencedActionable {
-    final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
+    final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
 
     @Override
     public String baseCommand() {
@@ -44,7 +44,7 @@ public class Loop implements SequencedActionable {
 
         AtomicInteger counter = new AtomicInteger(0);
         final org.bukkit.scheduler.BukkitTask[] taskWrapper = new org.bukkit.scheduler.BukkitTask[1];
-        taskWrapper[0] = Bukkit.getScheduler().runTaskTimer(Prison.getInstance(), () -> {
+        taskWrapper[0] = Bukkit.getScheduler().runTaskTimer(Hyposcriptor.getInstance(), () -> {
             if (counter.getAndIncrement() >= times) {
                 taskWrapper[0].cancel();
                 dialogueManager.executeActions(talkingContext, afterLoop);

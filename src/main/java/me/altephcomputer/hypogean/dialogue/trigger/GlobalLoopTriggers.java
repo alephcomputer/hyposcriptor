@@ -1,6 +1,6 @@
 package me.altephcomputer.hypogean.dialogue.trigger;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.DialogueManager;
 import me.altephcomputer.hypogean.dialogue.DialogueNode;
 import me.altephcomputer.hypogean.dialogue.TalkingContext;
@@ -14,7 +14,7 @@ import java.util.Map;
 public class GlobalLoopTriggers {
     private final Map<String, BukkitTask> tasks = new HashMap<>();
     private DialogueManager dialogueManager() {
-        return Prison.getInstance().getDialogueManager();
+        return Hyposcriptor.getInstance().getDialogueManager();
     }
     public void register() {
         for (Map.Entry<DialogueNode, Integer> node : dialogueManager().nodeToGlobalTimer.entrySet()) {
@@ -35,7 +35,7 @@ public class GlobalLoopTriggers {
     public void registerTimer(String id, long period, Runnable runnable) {
         BukkitTask old = tasks.remove(id);
         if (old != null) { old.cancel(); }
-        BukkitTask task = Bukkit.getScheduler().runTaskTimer(Prison.getInstance(), runnable, 0L, period);
+        BukkitTask task = Bukkit.getScheduler().runTaskTimer(Hyposcriptor.getInstance(), runnable, 0L, period);
         tasks.put(id, task);
     }
 

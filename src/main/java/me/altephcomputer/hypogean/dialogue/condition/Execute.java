@@ -1,11 +1,11 @@
 package me.altephcomputer.hypogean.dialogue.condition;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.DialogueManager;
 import me.altephcomputer.hypogean.dialogue.TriggerContext;
 
 public class Execute implements Conditionable {
-    final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
+    final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
     @Override
     public String baseCondition() {
         return "EXECUTE";

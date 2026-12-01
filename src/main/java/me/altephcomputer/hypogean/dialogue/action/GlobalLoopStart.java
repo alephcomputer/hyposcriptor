@@ -1,6 +1,6 @@
 package me.altephcomputer.hypogean.dialogue.action;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.Dialogue;
 import me.altephcomputer.hypogean.dialogue.DialogueManager;
 import me.altephcomputer.hypogean.dialogue.DialogueNode;
@@ -8,8 +8,8 @@ import me.altephcomputer.hypogean.dialogue.TalkingContext;
 import me.altephcomputer.hypogean.dialogue.trigger.GlobalLoopTriggers;
 
 public class GlobalLoopStart implements Actionable {
-    final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
-    final GlobalLoopTriggers globalLoopTriggers = Prison.getInstance().getGlobalLoopTriggers();
+    final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
+    final GlobalLoopTriggers globalLoopTriggers = Hyposcriptor.getInstance().getGlobalLoopTriggers();
     @Override
     public String baseCommand() {
         return "GLOBALLOOPSTART";

@@ -1,6 +1,6 @@
 package me.altephcomputer.hypogean.dialogue.condition;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.TriggerContext;
 import me.altephcomputer.hypogean.variable.Variable;
 import me.altephcomputer.hypogean.variable.VariableManager;
@@ -8,7 +8,7 @@ import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.entity.Player;
 
 public class Comparison implements Conditionable {
-    final VariableManager variableManager = Prison.getInstance().getVariableManager();
+    final VariableManager variableManager = Hyposcriptor.getInstance().getVariableManager();
 
     @Override
     public String baseCondition() {

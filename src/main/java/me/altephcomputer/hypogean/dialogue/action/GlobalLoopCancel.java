@@ -1,11 +1,11 @@
 package me.altephcomputer.hypogean.dialogue.action;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.TalkingContext;
 import me.altephcomputer.hypogean.dialogue.trigger.GlobalLoopTriggers;
 
 public class GlobalLoopCancel implements Actionable {
-    final GlobalLoopTriggers globalLoopTriggers = Prison.getInstance().getGlobalLoopTriggers();
+    final GlobalLoopTriggers globalLoopTriggers = Hyposcriptor.getInstance().getGlobalLoopTriggers();
     @Override
     public String baseCommand() {
         return "GLOBALLOOPCANCEL";

@@ -1,13 +1,13 @@
 package me.altephcomputer.hypogean.dialogue.action;
 
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.TalkingContext;
 import me.altephcomputer.hypogean.variable.Variable;
 import me.altephcomputer.hypogean.variable.VariableManager;
 import org.bukkit.persistence.PersistentDataType;
 
 public class VariableSet implements Actionable {
-    final VariableManager variableManager = Prison.getInstance().getVariableManager();
+    final VariableManager variableManager = Hyposcriptor.getInstance().getVariableManager();
     @Override
     public String baseCommand() {
         return "VARIABLESET";

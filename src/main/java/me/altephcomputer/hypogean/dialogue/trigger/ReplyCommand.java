@@ -1,7 +1,7 @@
 package me.altephcomputer.hypogean.dialogue.trigger;
 
 import io.papermc.paper.event.player.PlayerCustomClickEvent;
-import me.altephcomputer.hypogean.Prison;
+import me.altephcomputer.hypogean.Hyposcriptor;
 import me.altephcomputer.hypogean.dialogue.Dialogue;
 import me.altephcomputer.hypogean.dialogue.DialogueManager;
 import me.altephcomputer.hypogean.dialogue.DialogueNode;
@@ -21,7 +21,7 @@ import org.bukkit.event.Listener;
 import java.util.UUID;
 
 public class ReplyCommand implements Listener {
-    final DialogueManager dialogueManager = Prison.getInstance().getDialogueManager();
+    final DialogueManager dialogueManager = Hyposcriptor.getInstance().getDialogueManager();
     /*
     @EventHandler(priority = EventPriority.LOWEST)
     public void onDialogueAccess(PlayerCommandPreprocessEvent event) {
@@ -140,7 +140,7 @@ public class ReplyCommand implements Listener {
             return;
         }
         event.setCancelled(true);
-        Bukkit.getScheduler().runTask(Prison.getInstance(), () -> {
+        Bukkit.getScheduler().runTask(Hyposcriptor.getInstance(), () -> {
             dialogueManager.lastAccessibleNode.put(player.getUniqueId(),
                     dialogue.getDialogueID() + "_" + node.getNodeID());
 
@@ -191,7 +191,7 @@ public class ReplyCommand implements Listener {
             DisplayUtils.sendColorMessage(player, "&cYou are too far from them.");
             return;
         }
-        Bukkit.getScheduler().runTask(Prison.getInstance(), () -> {
+        Bukkit.getScheduler().runTask(Hyposcriptor.getInstance(), () -> {
             dialogueManager.lastAccessibleNode.put(player.getUniqueId(),
                     dialogue.getDialogueID() + "_" + node.getNodeID());
             dialogueManager.executeNode(dialogue, node, triggerContext);
